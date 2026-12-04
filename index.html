@@ -84,3 +84,101 @@ footer {
 
 </body>
 </html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Earn Nepal</title>
+<style>
+body{margin:0;font-family:Arial;background:#f1f5f9;color:#222}
+header{background:#087b50;color:white;padding:25px;text-align:center}
+main{padding:16px}
+.card{background:white;padding:20px;margin:14px 0;border-radius:14px;box-shadow:0 2px 8px #ddd}
+.balance{background:#075c40;color:white}
+button{background:#087b50;color:white;border:0;padding:12px 18px;border-radius:8px;font-size:15px}
+button:disabled{background:#999}
+.small{color:#666;font-size:13px}
+</style>
+</head>
+<body>
+<header>
+<h1>🇳🇵 Earn Nepal</h1>
+<p>Complete Tasks • Watch Ads • Earn Rewards</p>
+</header>
+<main>
+<div class="card balance">
+<h2>My Wallet</h2>
+<h1><span id="coins">0</span> Demo Coins</h1>
+<p>Demo balance only – no cash value</p>
+</div>
+
+<div class="card">
+<h2>📺 Watch Ads</h2>
+<p>Advertisement rewards will be available after provider approval.</p>
+<button onclick="alert('Ad provider is not connected yet!')">
+Watch Ads
+</button>
+</div>
+
+<div class="card">
+<h2>🎯 Daily Tasks</h2>
+<p>Complete these sample tasks.</p>
+<div id="tasks"></div>
+</div>
+
+<div class="card">
+<h2>💳 Withdraw</h2>
+<p>eSewa / Khalti</p>
+<button disabled>Coming Soon</button>
+<p class="small">Real withdrawals are not enabled.</p>
+</div>
+</main>
+
+<script>
+let coins = Number(localStorage.getItem("demoCoins")) || 0;
+
+const tasks = [
+ {name:"Visit Earn Nepal",reward:10},
+ {name:"Explore the task section",reward:10},
+ {name:"Read the website rules",reward:10}
+];
+
+function updateWallet(){
+ document.getElementById("coins").textContent=coins;
+ localStorage.setItem("demoCoins",coins);
+}
+
+function showTasks(){
+ const area=document.getElementById("tasks");
+ area.innerHTML="";
+ tasks.forEach((task,i)=>{
+ const done=localStorage.getItem("task"+i)==="done";
+ const div=document.createElement("div");
+ div.className="card";
+ const title=document.createElement("b");
+ title.textContent=task.name;
+ const info=document.createElement("p");
+ info.textContent="Reward: "+task.reward+" demo coins";
+ const btn=document.createElement("button");
+ btn.textContent=done?"Completed":"Complete";
+ btn.disabled=done;
+ btn.onclick=()=>{
+ if(localStorage.getItem("task"+i)!=="done"){
+ coins+=task.reward;
+ localStorage.setItem("task"+i,"done");
+ updateWallet();
+ showTasks();
+ }
+ };
+ div.append(title,info,btn);
+ area.appendChild(div);
+ });
+}
+
+updateWallet();
+showTasks();
+</script>
+</body>
+</html>
